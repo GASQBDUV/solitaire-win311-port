@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Solitaire</title>
+<link rel="icon" href="data:image/png;base64,@ICON@">
+<style>
+:root { --u: clamp(15px, 2.7vmin, 24px); }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: #008000; overscroll-behavior: none; }
+body { display: flex; flex-direction: column; font: bold var(--u)/1.25 "Microsoft Sans Serif", Arial, Roboto, sans-serif; color: #000;
+  user-select: none; -webkit-user-select: none; touch-action: none; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+[hidden] { display: none !important; }
+#bar { display: flex; background: #fff; border-bottom: 1px solid #000; flex: none; position: relative; z-index: 5; }
+.menu { position: relative; }
+.menu > button, .items button { font: inherit; border: 0; background: none; color: inherit; text-align: left; white-space: nowrap; }
+.menu > button { padding: .3em .7em; outline: 0; }
+.menu.open > button, .items button:focus, .items button:hover:enabled { background: #000080; color: #fff; outline: 0; }
+.items { display: none; position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid #000; }
+.menu.open .items { display: block; }
+.items button { display: block; width: 100%; padding: .35em 1.6em .35em 1em; }
+.items button:disabled { color: #808080; }
+.items hr { margin: 0; border: 0; border-top: 1px solid #000; }
+#board { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+canvas#c { position: absolute; left: 0; top: 0; }
+#status { flex: none; display: flex; justify-content: space-between; gap: 1em; background: #fff; border-top: 1px solid #000; padding: .1em .3em; white-space: pre; overflow: hidden; }
+#status .neg { color: #f00; }
+#shade { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 10; padding: 1em; }
+.dlg { background: #fff; border: 3px solid #000080; outline: 1px solid #000; max-width: 100%; max-height: 100%; display: flex; flex-direction: column; box-shadow: 4px 4px 0 rgba(0,0,0,.35); }
+.dlg h1 { margin: 0; font: inherit; background: #000080; color: #fff; text-align: center; padding: .2em 1em; flex: none; }
+.dlg .in { padding: .8em; overflow: auto; touch-action: pan-y; }
+.dlg .btns { display: flex; justify-content: center; gap: 1em; padding: 0 .8em .8em; flex: none; }
+.dlg button.b { font: inherit; min-width: 5.5em; padding: .35em .8em; background: #c0c0c0; border: 2px solid; border-color: #fff #808080 #808080 #fff; outline: 1px solid #000; }
+.dlg button.b:focus { box-shadow: inset 0 0 0 1px #000; }
+.dlg button.b:active { border-color: #808080 #fff #fff #808080; }
+fieldset { border: 1px solid #000; margin: 0; padding: .2em .7em .5em; }
+.opts { display: grid; grid-template-columns: auto auto; gap: .5em 1em; }
+label { display: flex; align-items: center; gap: .5em; padding: .22em 0; }
+label.off { color: #808080; }
+input { width: 1em; height: 1em; margin: 0; accent-color: #000080; }
+input:focus { outline: 1px dotted #000; outline-offset: 2px; }
+.backs { display: grid; grid-template-columns: repeat(6, auto); gap: .4em; }
+.backs button { padding: 3px; border: 2px solid transparent; background: none; line-height: 0; outline: 0; }
+.backs button[aria-pressed=true] { border-color: #000080; }
+.backs canvas { width: clamp(38px, 11vmin, 84px); }
+.help { display: flex; gap: .8em; width: min(92vw, 46em); height: min(70vh, 30em); }
+.help .list { flex: 0 0 38%; overflow: auto; border: 1px solid #000; touch-action: pan-y; }
+.help .list button { display: block; width: 100%; text-align: left; font: inherit; border: 0; background: none; padding: .3em .4em; }
+.help .list button[aria-pressed=true] { background: #000080; color: #fff; }
+.help .text { flex: 1; overflow: auto; border: 1px solid #000; padding: .4em .6em; white-space: pre-wrap; tab-size: 2; font-weight: normal; touch-action: pan-y; }
+</style>
+</head>
+<body>
+<div id="bar">
+  <div class="menu"><button data-menu>Game</button><div class="items">
+    <button data-cmd="deal" data-tip="Deal a new game">Deal</button><hr>
+    <button data-cmd="undo" data-tip="Undo last action">Undo</button>
+    <button data-cmd="back" data-tip="Choose new deck back">Deck...</button>
+    <button data-cmd="options" data-tip="Change Solitaire options">Options...</button><hr id="exitLine">
+    <button data-cmd="exit" data-tip="Exit Solitaire">Exit</button></div></div>
+  <div class="menu"><button data-menu>Help</button><div class="items">
+    <button data-cmd="help" data-tip="Index of Solitaire help topics">Contents</button><hr>
+    <button data-cmd="about" data-tip="About Solitaire">About Solitaire...</button></div></div>
+</div>
+<div id="board"><canvas id="c"></canvas></div>
+<div id="status"><span id="msg"></span><span id="score"></span></div>
+<div id="shade" hidden></div>
+<script>
+const ATLAS_SRC = 'data:image/png;base64,@ATLAS@', ATLAS_POS = @POS@, HELP = @HELP@;
+</script>
+<script>@GAME@</script>
+<script>@UI@</script>
+</body>
+</html>

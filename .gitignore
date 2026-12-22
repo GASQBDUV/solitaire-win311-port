@@ -1,0 +1,16 @@
+# Only the Microsoft Solitaire port is versioned here
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/SOL/
+!/tools/
+/tools/*
+!/tools/build_sol.cmd
+!/tools/build_sol_web.py
+!/tools/build_sol_android.py
+!/tools/extract_sol.py
+/SOL/build/*
+!/SOL/build/Solitaire.exe
+!/SOL/build/Solitaire.html
+!/SOL/build/Solitaire.apk
